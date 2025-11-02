@@ -1,0 +1,51 @@
+ n<-10
+ p<-0.5
+ x<-0:n
+ pdf<-dbinom(x,size = n,prob = p)
+ barplot(pdf, names.arg = x,main="Binomial Pdf",xlab = "x",ylab = "probability"
+ n<-10
+ p<-0.5
+ x<-0:n
+ cdf<-pbinom(x,size = n,prob = p)
+ plot(x,cdf,type = "s",main="Binomial Cdf",xlab = "x",ylab = "Cummulative probability")
+  l<-4
+ x<-0:15
+ pdf<-dpois(x,l)
+ barplot(pdf,names.arg = x,main="Poisson PDF",xlab="x",ylab = "Probability")
+  l<-4
+ x<-0:15
+ cdf<-ppois(x,l)
+ plot(x,cdf,type="s",main="Poisson CDF",xlab="x",ylab = "Probability")
+  r<-1.5
+ x<-seq(0,5,by=0.1)
+ pdf<-dexp(x,r)
+ plot(x,pdf,type = "l",main="Exponential Pdf",xlab="x",ylab = "Density")
+  r<-1.5
+ x<-seq(0,5,by=0.1)
+ cdf<-pexp(x,r)
+ plot(x,cdf,type = "l",main="Exponential Cdf",xlab="x",ylab = "Cummulative Probabililty")
+  a<-0
+ b<-1
+ x<-seq(a,b,by=0.01)
+ pdf<-dunif(x,min=a,max=b)
+ plot(x,pdf,type = "l",main="Uniform Pdf",xlab="x",ylab = "Density")
+  a<-0
+ b<-1
+ x<-seq(a,b,by=0.01)
+ cdf<-punif(x,min=a,max=b)
+ plot(x,cdf,type = "l",main="Uniform Cdf",xlab="x",ylab = "Cummulative Probability")
+  m<-0
+ s<-1
+ x<-seq(-4,4,by=0.1)
+ pdf<-dnorm(x,mean = m,sd=s)
+ plot(x,pdf,type="l",main="Normal pdf",xlab="x",ylab="Density")
+  m<-0
+ s<-1
+ x<-seq(-4,4,by=0.1)
+ cdf<-pnorm(x,mean = m,sd=s)
+ plot(x,cdf,type="l",main="Normal cdf",xlab="x",ylab="Cummulative probability")
+  p<-pnorm(1,mean=0,sd=1)-pnorm(-1,mean=0,sd=1)
+ p
+ r<-1.5
+ m<-integrate(function(x) x*dexp(x,r),lower=0,upper=Inf)$value
+ m

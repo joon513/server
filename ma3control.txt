@@ -1,0 +1,92 @@
+ a<-5
+ if(a>0){
+ print("Positive")
+ }else if(a<0){
+ print("Negative")
+ }else{
+ print("Zero");
+ }
+ for(i in 1:10){
+ print(i)
+ }
+  a<-c(2,4,6,7,8)
+ s<-0
+ for(val in a){
+ s<-s+val
+ }
+ print(s)
+ a<-10
+ f<-1
+ while(a>0){
+ f<-f*a
+ a<-a-1
+ }
+ print(f)
+ n<-12
+ f<-numeric(n)
+ f[1]<-0
+ f[2]<-1
+ for(i in 3:n){
+ f[i]<-f[i-1]+f[i-2]
+ }
+ print(f)
+ n<-10
+ repeat{
+ print(n)
+ n<-n-1
+ if(n==0) break
+ }
+  a<-c(-2,-3,-5,0,1,11,3)
+ r<-ifelse(a<0,0,a)
+ print(a)
+ print(r)
+ a<-matrix(c(1,2,3,4),nrow=2)
+ b<-matrix(c(2,0,1,3),nrow=2)
+ c<-matrix(0,nrow=2,ncol=2)
+ for(i in1:2){
+ for(j in1:2){
+ for(k in1:2){
+ c[i,j]<-c[i,j]+a[i,k]*b[k,j]
+ }
+ }
+ }
+  a<-list(1,"R",TRUE,3.14)
+ for(i ina){
+ print(i)
+ }
+ m<-matrix(1:9, nrow=3)
+ r<-apply(m,1,sum)
+  is_prime<-function(n){
+ if(n<2) return(FALSE)
+ for(i in 2:sqrt(n)){
+if(n%%i==0) return(FALSE)
+ }
+ return(TRUE)
+ }
+ for(i in1:20){
+ if(is_prime(i)) print(i)
+ }
+  for(i in1:10){
+ r<-sample(1:6,1)
+ print(r)
+ }
+  a<-1:10
+ e<-c()
+ for(i ina){
+ if(i%%2==0) e<-c(e,a)
+ }
+ print(e)
+  f<-FALSE
+ for(i in1:5){
+ for(j in1:5){
+ if(i*j==12){
+ print(c(i,j))
+ f<-TRUE
+ break
+ }
+ }
+ if(f) break
+ }
+ l<-list(1,2,3,4,5)
+ s<-lapply(l,function(x) x*3)
+ print(s)

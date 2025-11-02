@@ -1,0 +1,88 @@
+ m<-matrix(
+ c(
+ 0.85,0.10,0.05,
+ 0.10,0.70,0.20,
+ 0.00,0.05,0.95
+ ),
+ byrow=TRUE,
+ nrow=3,
+ dimnames=list(c("Healthy","Infected","Recovered"),c("Healthy","Infected","Recovered"))
+ )
+ chain<-new("markovchain",states=c("Healthy","Infected","Recovered"),transitionMatrix=m)
+ steady<-steadyStates(chain)
+ print("Steady-StateProbabilities:")
+ ## [1] "Steady-StateProbabilities:"
+ print(steady)
+ ## Healthy InfectedRecovered
+ ## [1,] 0.10526320.15789470.7368421
+ set.seed(123)
+ simulation<-rmarkovchain(n=15,object=chain,t0="Healthy")
+ print("DiseaseProgressionSimulation:")
+ ## [1] "DiseaseProgressionSimulation:"
+ print(simulation)
+  m<-matrix(
+ c(
+ 0.1,0.6,0.3,
+ 0.3,0.4,0.3,
+ 0.4,0.2,0.4
+ ),
+ byrow=TRUE,
+ nrow=3,
+ dimnames=list(c("A","B","C"),c("A","B","C"))
+ )
+ chain<-new("markovchain",states=c("A","B","C"),transitionMatrix=m)
+ steady<-steadyStates(chain)
+ print("PageRankSteady-StateProbabilities:")
+ ## [1] "PageRankSteady-StateProbabilities:"
+ print(steady)
+ ## A B C
+ ## [1,] 0.27777780.38888890.3333333
+ set.seed(123)
+ simulation<-rmarkovchain(n=20,object=chain,t0="A")
+ print("SimulatedUserNavigation:")
+ ## [1] "SimulatedUserNavigation:"
+ print(simulation)
+  m<-matrix(
+ c(
+ 0.7,0.2,0.1,
+ 0.4,0.4,0.2,
+ 0.3,0.3,0.4
+-49
+),
+ byrow=TRUE,
+ nrow=3,
+ dimnames=list(c("Bull","Bear","Stagnant"),c("Bull","Bear","Stagnant"))
+ )
+ chain<-new("markovchain",states=c("Bull","Bear","Stagnant"),transitionMatrix=m)
+ set.seed(123)
+ simulation<-rmarkovchain(n=12,object=chain,t0="Bull")
+ print("StockMarket Behavior Simulation:")
+ ## [1] "StockMarket Behavior Simulation:"
+ print(simulation)
+ ## [1] "Bull" "Bear" "Bear" "Stagnant" "Bear" "Bull"
+ ## [7] "Bull" "Bear" "Bear" "Bear" "Stagnant" "Bull"
+ six_step_matrix<-c^6
+ print("TransitionMatrixAfter 6Steps:")
+ ## [1] "TransitionMatrixAfter 6Steps:"
+ print(six_step_matrix)
+  m<-matrix(
+ c(
+ 0.5,0.4,0.1,
+ 0.3,0.5,0.2,
+ 0.0,0.0,1.0
+ ),
+ byrow=TRUE,
+ nrow=3,
+ dimnames=list(c("Free","Trail","Jail"),c("Free","Trail","Jail"))
+ )
+ chain<-new("markovchain",states=c("Free","Trail","Jail"),transitionMatrix=m)
+ steady<-absorbingStates(chain)
+ print("AbsorbingStates:")
+ ## [1] "AbsorbingStates:"
+ print(steady)
+## [1] "Jail"
+ set.seed(123)
+ simulation<-rmarkovchain(n=10,object=chain,t0="Free")
+ print("Prisoner Dilemma Simulation:")
+ ## [1] "Prisoner Dilemma Simulation:"
+ print(simulation)

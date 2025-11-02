@@ -1,0 +1,52 @@
+ simstock<-function(S0,mu,sigma,T){
+ prices<-numeric(T)
+ prices[1]<-S0
+ for(t in 2:T){
+ prices[t]<-prices[t-1]*exp(rnorm(1,mean=mu,sd=sigma))
+ }
+ return(prices)
+ }
+ S0<-100
+ mu<-0.001
+ sigma<-0.02
+ T<-252
+ prices<-simstock(S0,mu,sigma,T)
+ plot(prices,type="l",col="darkgreen",main="Simulated Stock Price",xlab="days",ylab="Price
+ ")
+  simmul<-function(S0,mu,sigma,T,n_paths){
+ paths<-matrix(NA,nrow=T,ncol=n_paths)
+ for(i in 1:n_paths){
+ paths[,i]<-simstock(S0,mu,sigma,T)
+ }
+ return(paths)
+ }
+ n_paths<-5
+ paths<-simmul(S0,mu,sigma,T,n_paths)
+ matplot(paths,type="l",lty=1,col=1:n_paths,main="Multiple Simulated Paths",xlab="days",y
+ lab="price")
+ legend("topright",legend=paste("Path",1:n_paths),col=1:n_paths,lty=1)
+  simter<-function(S0,mu,sigma,T,n_sims){
+ terminal_prices<-numeric(n_sims)
+ for(i in 1:n_sims){
+ prices<-simstock(S0,mu,sigma,T)
+ terminal_prices[i]<-prices[T]
+ }
+ return(terminal_prices)
+ }
+ n_sims<-1000- 55
+terminal_prices<-simter(S0,mu,sigma,T,n_sims)
+ mean(terminal_prices)
+ ## [1] 136.5021
+ var(terminal_prices)
+ ## [1] 1797.536
+ hist(terminal_prices,main="Histogram of Terminal Prices",xlab="Price")
+  simlog<-function(mu,sigma,T){
+ rnorm(T,mean=mu,sd=sigma)
+ }
+ log_returns<-simlog(mu,sigma,T)
+ hist(log_returns,breaks=30,main="Log Returns",xlab="Return")
+  VAR<-function(S0,mu,sigma,T,n_sims,alpha=0.05){
+ terminal_prices<-simter(S0,mu,sigma,T,n_sims)
+ quantile(terminal_prices,alpha)
+ }
+ VAR(S0,mu,sigma,T,n_sims)

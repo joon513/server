@@ -1,0 +1,27 @@
+Sliding Window 
+import time 
+import random 
+def sender(window_size, total_frames): 
+sent = 0 
+acked = 0 
+while acked < total_frames: 
+while sent - acked < window_size and sent < total_frames: 
+sent += 1 
+print(f"Sender: Frame {sent} sent") 
+time.sleep(0.5) 
+# Simulate random acknowledgment loss 
+for i in range(acked + 1, sent + 1): 
+if random.choice([True, False]): 
+print(f"Receiver: ACK for Frame {i}") 
+acked = i 
+else: 
+print(f"Receiver: Frame {i} lost! Retransmitting...") 
+sent = acked 
+break 
+time.sleep(1) 
+print(f"Window slides. Next frame to send: {acked + 1}") 
+print("-" * 40) 
+# Main 
+total_frames = int(input("Enter total number of frames: ")) 
+window_size = int(input("Enter window size: ")) 
+sender(window_size, total_frames)

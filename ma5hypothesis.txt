@@ -1,0 +1,324 @@
+ sample_mean <- 75
+ population_mean <- 72
+ sigma <- 10
+ n <- 100
+ alpha <- 0.05
+ z_stat <- (sample_mean- population_mean) / (sigma / sqrt(n))
+ z_critical <- qnorm(1- alpha / 2)
+ z_stat
+ ## [1] 3
+ z_critical
+ ## [1] 1.959964
+ if(abs(z_stat) > z_critical) {
+ print("Reject the null hypothesis")
+ } else {
+ print("Fail to reject the null hypothesis")
+ }
+ sample_mean<-505
+ population_mean<-500
+ sigma<-15
+ n<-30
+ alpha<-0.01
+ z_stat <-(sample_mean-population_mean) / (sigma / sqrt(n))
+ z_critical <-qnorm(1-alpha)
+ z_stat
+ ## [1] 1.825742
+ z_critical
+ ## [1] 2.326348
+ if(z_stat > z_critical) {
+ print("Reject thenull hypothesis")
+ } else {
+ print("Fail to reject thenull hypothesis")
+ }
+  p_hat <-110 / 200
+ p0<-0.60
+ n<-200
+ alpha<-0.05
+ z_stat <-(p_hat-p0) / sqrt((p0* (1-p0)) / n)
+ z_critical <-qnorm(alpha)
+ z_stat
+ ## [1]-1.443376
+-34
+z_critical
+ ## [1]-1.644854
+ if(z_stat < z_critical) {
+ print("Reject thenull hypothesis")
+ } else {
+ print("Fail to reject thenull hypothesis")
+ }
+  p_hat <-245 / 500
+ p0<-0.48
+ n<-500
+ alpha<-0.05
+ z_stat <-(p_hat-p0) / sqrt((p0* (1-p0)) / n)
+ z_critical <-qnorm(1-alpha / 2)
+ z_stat
+ ## [1] 0.4475718
+ z_critical
+ ## [1] 1.959964
+ if(abs(z_stat) > z_critical) {
+ print("Reject thenull hypothesis")
+ } else {
+ print("Fail to reject thenull hypothesis")
+ }
+  sample_mean <- 177
+ population_mean <- 175
+ sigma <- 10
+ n <- 200
+ alpha <- 0.01
+ z_stat <- (sample_mean- population_mean) / (sigma / sqrt(n))
+ z_critical <- qnorm(1- alpha)
+ z_stat
+ ## [1] 2.828427
+ z_critical
+ ## [1] 2.326348
+ if(z_stat > z_critical) {
+ print("Reject the null hypothesis")
+ } else {
+ print("Fail to reject the null hypothesis")
+ }
+ sample_mean<-85
+ population_mean<-80
+ s <-10
+ n<-25
+ alpha<-0.05
+ t_stat <-(sample_mean-population_mean) / (s / sqrt(n))
+ df <-n-1
+ t_critical <-qt(1-alpha / 2, df)
+ t_stat
+ ## [1] 2.5
+ t_critical
+ ## [1] 2.063899
+ if(abs(t_stat) > t_critical) {
+ print("Reject thenull hypothesis")
+ } else {
+ print("Fail to reject thenull hypothesis")
+ }
+ sample_mean<-500.5
+ population_mean<-500
+ s <-2.5
+ n<-30
+ alpha<-0.01
+ t_stat <-(sample_mean-population_mean) / (s / sqrt(n))
+ df <-n-1
+ t_critical <-qt(1-alpha, df)
+ t_stat
+ ## [1] 1.095445
+ t_critical
+-37
+## [1] 2.462021
+ if(t_stat > t_critical) {
+ print("Reject thenull hypothesis")
+ } else {
+ print("Fail to reject thenull hypothesis")
+ }
+  mean1<-120
+ mean2<-118
+ s1<-15
+ s2<-14
+ n1<-40
+ n2<-35
+ alpha<-0.05
+ pooled_variance<-(((n1-1) * s1^2) + ((n2-1) * s2^2)) / (n1+n2-2)
+ t_stat <-(mean1-mean2) / sqrt(pooled_variance* (1 / n1+1 / n2))
+ df <-n1+n2-2
+ t_critical <-qt(1-alpha / 2, df)
+ t_stat
+ ## [1] 0.5941762
+ t_critical
+ ## [1] 1.992997
+ if(abs(t_stat) > t_critical) {
+ print("Reject thenull hypothesis")
+ } else {
+ print("Fail to reject thenull hypothesis")
+ }
+
+mean1<-78
+ mean2<-82
+ s1<-10
+ s2<-12
+ n1<-50
+ n2<-45
+ alpha<-0.05
+ t_stat <-(mean1-mean2) / sqrt((s1^2 / n1) + (s2^2 / n2))
+ df <-((s1^2 / n1+ s2^2 / n2)^2) / (((s1^2 / n1)^2 / (n1-1)) + ((s2^2 / n2)^2 / (n2
+1)))
+ t_critical <-qt(1-alpha / 2, df)
+ t_stat
+ ## [1]-1.754116
+ t_critical
+ ## [1] 1.987929
+ if(abs(t_stat) > t_critical) {
+ print("Reject thenull hypothesis")
+ } else {
+ print("Fail to reject thenull hypothesis")
+ }
+  differences <-c(-1.5, 0.2,-2.1,-0.9,-1.7, 0.3,-0.5,-1.0,-1.2,-0.8)
+ alpha<-0.05
+ t_test <-t.test(differences,mu=0, alternative= "two.sided", conf.level =1-alpha)
+ t_test
+ ##
+ ## OneSample t-test
+ ##
+ ##data: differences
+ ##t =-3.7713, df =9, p-value=0.004408
+ ##alternativehypothesis: truemean is not equal to0
+ ##95percent confidence interval:
+ ##-1.471851-0.368149
+ ##sampleestimates:
+ ##meanof x
+ ##-0.92
+ if(t_test$p.value<alpha) {
+ print("Reject thenull hypothesis")
+ } else {
+ print("Fail to reject thenull hypothesis")
+ }
+  differences <-c(5, 3, 4, 6, 7, 8, 5, 4, 3, 6, 7, 4, 5, 8, 6)
+ alpha<-0.01
+t_test <- t.test(differences, mu = 0, alternative = "greater", conf.level = 1- alpha)
+ t_test
+ ##
+ ## One Sample t-test
+ ##
+ ## data: differences
+ ## t = 12.762, df = 14, p-value = 2.114e-09
+ ## alternative hypothesis: true mean is greater than 0
+ ## 99 percent confidence interval:
+ ## 4.289471
+ Inf
+ ## sample estimates:
+ ## mean of x
+ ##
+ 5.4
+ if(t_test$p.value < alpha) {
+ print("Reject the null hypothesis")
+ } else {
+ print("Fail to reject the null hypothesis")
+ }
+  s1_squared <- 100
+ s2_squared <- 80
+ n1 <- 25
+ n2 <- 30
+ alpha <- 0.05
+ F_stat <- s1_squared / s2_squared
+ df1 <- n1- 1
+ df2 <- n2- 1
+ F_critical <- qf(1- alpha / 2, df1, df2)
+ F_stat
+ ## [1] 1.25
+ F_critical
+ ## [1] 2.154006
+ if(F_stat > F_critical | F_stat < 1 / F_critical) {
+ print("Reject the null hypothesis")
+ } else {
+ print("Fail to reject the null hypothesis")
+ }  
+  s1_squared <- 120
+ s2_squared <- 100
+ n1 <- 40
+ n2 <- 35
+ alpha <- 0.01
+ F_stat <- s1_squared / s2_squared
+ df1 <- n1- 1
+ df2 <- n2- 1
+ F_critical <- qf(1- alpha, df1, df2)
+ F_stat
+ ## [1] 1.2
+ F_critical
+ ## [1] 2.218146
+ if(F_stat > F_critical) {
+ print("Reject the null hypothesis")
+ } else {
+ print("Fail to reject the null hypothesis")
+ }
+ s1_squared<-50
+ s2_squared<-40
+ n1<-25
+ n2<-30
+ alpha<-0.05
+ F_stat <-s1_squared / s2_squared
+ df1<-n1-1
+ df2<-n2-1
+ F_critical <-qf(1-alpha / 2, df1, df2)
+ F_stat
+ ## [1] 1.25
+ F_critical
+ ## [1] 2.154006
+ if(F_stat >F_critical | F_stat <1 / F_critical) {
+ print("Reject thenull hypothesis")
+ } else {
+ print("Fail to reject thenull hypothesis")
+ }
+  s1_squared<-500
+ s2_squared<-450
+ n1<-100
+ n2<-120
+ alpha<-0.05
+ F_stat <-s1_squared / s2_squared
+ df1<-n1-1
+ df2<-n2-1
+ F_critical <-qf(1-alpha, df1, df2)
+ F_stat
+-44
+## [1] 1.111111
+ F_critical
+ ## [1] 1.37047
+ if(F_stat >F_critical) {
+ print("Reject thenull hypothesis")
+ } else {
+ print("Fail to reject thenull hypothesis")
+ }
+  s1_squared<-0.25
+ s2_squared<-0.20
+ n1<-50
+ n2<-60
+ alpha<-0.05
+ F_stat <-s1_squared / s2_squared
+ df1<-n1-1
+ df2<-n2-1
+ F_critical <-qf(alpha, df1, df2)
+ F_stat
+ ## [1] 1.25
+ F_critical
+ ## [1] 0.6318137
+ if(F_stat <F_critical) {
+ print("Reject thenull hypothesis")
+ } else {
+ print("Fail to reject thenull hypothesis")
+ }
+  s1_squared <- 120
+ s2_squared <- 100
+ n1 <- 40
+ n2 <- 35
+ alpha <- 0.01
+ F_stat <- s1_squared / s2_squared
+ df1 <- n1- 1
+ df2 <- n2- 1
+ F_critical <- qf(1- alpha, df1, df2)
+ F_stat
+ ## [1] 1.2
+ F_critical
+ ## [1] 2.218146
+ if(F_stat > F_critical) {
+ print("Reject the null hypothesis")
+ } else {
+ print("Fail to reject the null hypothesis")
+ }
+  s1_squared <- 0.25
+ s2_squared <- 0.20
+ n1 <- 50
+ n2 <- 60
+ alpha <- 0.05
+ F_stat <- s1_squared / s2_squared
+ df1 <- n1- 1
+ df2 <- n2- 1
+ F_critical <- qf(alpha, df1, df2)
+ F_stat
+ ## [1] 1.25
+ F_critical
+ ## [1] 0.6318137
+ if(F_stat < F_critical) {
+ print("Reject the null hypothesis")
+ } else {
+ print("Fail to reject the null hypothesis")
+ }
